@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GEC Executive Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#10151f);--ink:light-dark(#1e2738,#dde3ee);--mute:light-dark(#5f687b,#9ea8ba);--line:light-dark(#e8e8e4,#232c3c);--card:light-dark(#ffffff,#161d2a);--navy:#041E42;--open:#ff5a47;--openbg:light-dark(#fff0ee,#3a1a17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>try{if(sessionStorage.getItem("gec-ok")!=="1")document.documentElement.classList.add("locked")}catch(e){document.documentElement.classList.add("locked")}</script>
+<style>
+#gate{display:none;position:fixed;inset:0;z-index:50;place-items:center;padding:16px;background:radial-gradient(120% 90% at 100% 0%,#1c4f93 0%,rgba(28,79,147,0) 55%),linear-gradient(160deg,#0a2a55 0%,#041E42 70%);color:#fff}
+html.locked #gate{display:grid}
+html.locked body{overflow:hidden}
+#gf{width:min(100%,380px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px}
+#gf h2{font-size:30px;font-weight:700}
+#gf p{margin:8px 0 18px;color:#cdd7e8}
+#gf .r{display:flex;gap:8px}
+#pw{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:#0c1730;font:16px Inter,sans-serif;padding:0 14px}
+#gf button{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:#ff8a75;color:#2a0d07;font:600 16px Inter,sans-serif;cursor:pointer}
+#ge{min-height:1.4em;margin:12px 0 0!important;color:#ffb3a6!important;font-size:14px}
+</style>
+<div id="gate"><form id="gf"><h2>GEC Board</h2><p>Enter the board password to view roles.</p><div class="r"><input id="pw" type="password" aria-label="Board password" autocomplete="current-password"><button>Enter</button></div><p id="ge" role="alert"></p></form></div>
+<script>{const H="9c85b2f70cf66c87fcee9c9f117195546ce65eebf6c16a7f412283cc7cde55dd";
+document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("pw").value.trim().toUpperCase();let h="";try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(err){}
+if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage.setItem("gec-ok","1")}catch(err){}}else{document.getElementById("ge").textContent="That's not the board password."}});}</script>
+
+<style>
+.hero{color:#fff;background:radial-gradient(120% 90% at 100% 0%,#1c4f93 0%,rgba(28,79,147,0) 55%),radial-gradient(80% 70% at 0% 100%,#0e3a6e 0%,rgba(14,58,110,0) 60%),linear-gradient(160deg,#0a2a55 0%,#041E42 70%)}
+.map{display:grid;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:6px 20px}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:700;text-wrap:balance}
+.top p{margin:10px 0 0;color:#cdd7e8;max-width:46ch;font-size:17px}
+.tally{display:flex;gap:12px}
+.tally>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 18px}
+.tally b{display:block;font:700 clamp(30px,5vw,42px)/1 Outfit,sans-serif}
+.tally span{font-size:14px;color:#b9c6de}
+.tally .o b{color:#ff8a75}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.row h3{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;color:#eaf0fa}
+.row h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.seats{display:flex;flex-wrap:wrap;gap:8px}
+.seat{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:99px;background:rgba(255,255,255,.1);color:#f2f6fc;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.14);cursor:pointer;font-family:inherit;transition:background .15s}
+.seat:hover{background:rgba(255,255,255,.18)}
+.seat em{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;flex:none}
+.seat small{color:#a9b8d2;font-size:13px}
+.seat.open{background:rgba(255,122,99,.14);color:#ffd2c9;border:1px dashed rgba(255,138,117,.7)}
+.seat.open:hover{background:rgba(255,122,99,.24)}
+.seat.open em{background:var(--open)}
+.seat:focus-visible{outline:3px solid #8fb8ff;outline-offset:2px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:8px}.seat small{display:none}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>GEC Executive Board</h1>
+<p>Every seat on the board, what each role delivers each week and month, and which spots we're still hiring for.</p>
+</div>
+<div class="tally">
+<div class="o"><b id="nOpen">18</b><span>open seats</span></div>
+<div><b id="nFilled">13</b><span>filled</span></div>
+<div><b id="nRoles">20</b><span>roles</span></div>
+</div>
+</div>
+<div class="map" id="map"></div>
+</div>
+</header>
+
+<style>
+.expect{padding:20px max(5vw,16px) 0}
+.expect .wrap{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 1px 2px rgba(20,30,50,.04),0 4px 16px rgba(20,30,50,.04)}
+.expect svg{flex:none;width:36px;height:36px}
+.expect h2{font-size:19px;font-weight:600;margin-bottom:4px}
+.expect p{margin:0;font-size:15.5px;color:var(--mute);line-height:1.55}
+.expect p b{color:var(--ink);font-weight:600}
+</style>
+<section class="expect" aria-label="Board expectations"><div class="wrap">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="27" rx="6" fill="#e8eefb"/><rect x="3" y="6" width="30" height="9" rx="6" fill="#3b6fe0"/><rect x="3" y="11" width="30" height="4" fill="#3b6fe0"/><rect x="10" y="2" width="3" height="8" rx="1.5" fill="#041E42"/><rect x="23" y="2" width="3" height="8" rx="1.5" fill="#041E42"/><path d="M11 23.5l4.5 4.5L25 19" fill="none" stroke="#1f9a72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h2>Every board member shows up</h2>
+<p><b>All board members are expected to attend every GMB and GEC event</b>, unless they have a class or another unavoidable conflict. If you can't make it, let the President or Vice President know ahead of time.</p></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid #5b8def;outline-offset:2px}
+.tog{margin-left:auto}
+.tog[aria-pressed=true]{background:var(--open);border-color:var(--open);color:#fff}
+@media(max-width:600px){.tog{margin-left:0}.bar{position:static}}
+</style>
+<nav class="bar" aria-label="Filter roles"><div class="wrap" id="filters"></div></nav>
+
+<style>
+.sec{margin-top:56px}
+.sec:first-child{margin-top:0}
+.sec>h2{font-size:clamp(24px,3vw,30px);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec>h2 i{width:14px;height:14px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(20,30,50,.04),0 4px 16px rgba(20,30,50,.04);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:80px;transition:box-shadow .2s}
+.card.hl{box-shadow:0 0 0 3px var(--open)}
+.head{padding:22px 24px 18px;background:color-mix(in srgb,var(--t) 7%,var(--card));border-bottom:1px solid var(--line)}
+.head h3{font-size:21px;font-weight:600}
+.head p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--mute)}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.p{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--t);color:#fff}
+.p.o{background:var(--openbg);color:var(--open);border:1px dashed var(--open)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;flex:1}
+.col{padding:18px 24px 22px}
+.col+.col{border-left:1px solid var(--line)}
+.col h4{margin:0 0 12px;font:600 15px Outfit,sans-serif;color:var(--t2);display:flex;align-items:center;gap:6px}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.col li{font-size:15px;line-height:1.5;padding-left:22px;position:relative}
+.col li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--t) 55%,transparent)}
+.extra{grid-column:1/-1;padding:14px 24px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--mute);background:color-mix(in srgb,var(--t) 4%,var(--card))}
+.extra b{color:var(--ink);font-weight:600}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+@media(max-width:600px){.body{grid-template-columns:1fr}.col+.col{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<main class="band"><div class="wrap" id="roles"></div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap" style="color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px">Georgetown Entrepreneurship Club · Board roster, December 2026</div></footer>
+
+<script>
+{
+const teams=[
+{id:"lead",name:"Leadership",c:"#3b6fe0"},
+{id:"events",name:"Events",c:"#c94a9c"},
+{id:"comm",name:"Community",c:"#1f9a72"},
+{id:"found",name:"Founder resources",c:"#7b62e0"},
+{id:"content",name:"Content & comms",c:"#d9822b"},
+{id:"ops",name:"Operations & finance",c:"#3f8fb5"}];
+const R=[
+{t:"lead",n:"President, Head of Partnerships & Team Coach",who:["Ellie"],open:0,p:"Set the club's vision, lead its operations, coach the board and bring in sponsors, partner clubs and collaborations.",w:["Set priorities and direction for the board","Oversee club operations and run board check-ins","Coach board members and help them grow in their roles","Communicate with the club's advisors","Pursue and manage sponsor and partner relationships","Mentor and meet with campus founders"],m:["Review progress against the club's vision and semester goals","Close or advance at least one new partnership","Update the board on sponsor commitments"]},
+{t:"lead",n:"Vice President & Performance Lead",who:["Caroline"],open:0,p:"Co-lead club operations with the President and hold every board member accountable to their deliverables.",w:["Co-lead day-to-day club operations with the President","Communicate with the club's advisors alongside the President","Check each role's weekly deliverables are done","Follow up with anyone falling behind","Run the board meeting agenda with the President"],m:["Share a board scorecard: who delivered, what slipped","Meet one-on-one with heads who need support"]},
+{t:"lead",n:"Manager of Partnerships",who:[],open:1,p:"Support the President on sponsors and collaborations.",w:["Research and reach out to potential sponsors and partner clubs","Track every conversation in the partnerships tracker","Coordinate partner deliverables with Events and Marketing"],m:["Bring the President two new partnership leads","Send partners a recap of what GEC delivered"]},
+{t:"events",n:"Co-Directors of Events",who:[],open:2,p:"Plan and run GMBs and events from booking to cleanup.",w:["Confirm speakers and agenda for the next GMB","Book rooms and confirm logistics","Send event details to Marketing, Advertising, Media and Equipment","Coordinate joint events with sponsors and partner clubs","Run the event-day checklist and lead setup"],m:["Publish next month's event calendar","Debrief each event: attendance, feedback, changes"]},
+{t:"events",n:"Co-Heads of Formals",who:["Jingwen"],open:2,p:"Plan the GEC formal at the Leonsis Venture Lab.",w:["Meet as a team and move the timeline forward","Work through venue, budget, catering, decor, music and tickets","Coordinate with Equipment, Media and Marketing"],m:["Give the board a budget and progress update","Hit the month's milestone: venue, then vendors, then tickets"],x:"<b>After the formal:</b> share a recap with attendance and lessons learned, send thank-yous to advisors, and work with Marketing on follow-ups and posts about the event."},
+{t:"comm",n:"Co-Heads of Membership",who:["Issac","Mattias","Jingwen"],open:1,p:"Onboard new members, keep them engaged and connect them.",w:["Welcome new members and get their website profile created","Follow up on incomplete profiles","Introduce members looking for co-founders or collaborators","Flag members who need extra outreach"],m:["Update the directory with new interests and skills","Track membership and retention numbers"],x:"<b>Deliverable:</b> an accurate, active member directory. End of semester: move seniors to the alumni directory."},
+{t:"comm",n:"Co-Heads of Recruiting",who:[],open:2,p:"Personally find and recruit Georgetown's entrepreneurial students.",w:["Split entrepreneurship-course rosters and reach out one by one","Follow up with interested students","Invite student founders personally","Ask professors to share GEC with their classes","Log every contact in the recruiting tracker","Hand every sign-up to Membership"],m:["Review which outreach channels convert best","Find classes and groups not yet reached","Check progress against the semester goal"],x:"<b>Deliverable:</b> an up-to-date weekly recruiting tracker."},
+{t:"comm",n:"Head of Member Experience & Feedback",who:[],open:1,p:"Be the voice of members so programming matches what they want.",w:["Collect quick feedback after GMBs, workshops and speakers","Share recurring suggestions with the board"],m:["Send the member feedback survey","Deliver a feedback report with recommended events","Collect member testimonials for the website"],x:"<b>Semester:</b> review satisfaction and present recommendations for next semester."},
+{t:"comm",n:"Co-Heads of Athlete Entrepreneurship",who:["Issac","Mattias"],open:0,p:"Bring Georgetown student-athletes into the community.",w:["Find student-athletes building something or curious","Reach out individually and invite them to join","Build relationships with captains, coaches and athletics staff","Connect athletes with members with complementary skills"],m:["Line up one athlete founder as a speaker or mentor","Report how many athletes joined and engaged"]},
+{t:"found",n:"Head of Technology",who:["Angelina"],open:0,p:"Keep members current on AI and tools that make founders faster.",w:["Test new AI and founder tools","Share the best finds with the board","Prep the next workshop"],m:["Lead one hands-on tech crash course at a GMB","Send members the tools and resources from it"]},
+{t:"found",n:"Head of VC Connections",who:[],open:1,p:"Connect founders with investors and open doors to VC careers.",w:["Grow the VC contact database: alumni, firms, sectors, stages","Learn what member founders need for fundraising","Make founder-to-investor introductions","Share VC events and internships"],m:["Host one VC workshop or speaker","Set up chances to pitch or get investor feedback"]},
+{t:"content",n:"Head of Media & Photography",who:["Donelly"],open:0,p:"Own GEC's photo and video coverage.",w:["Shoot and film GEC events","Deliver edited photos within 48 hours","Make event hype videos for Instagram","Assign the Managers to events he can't cover"],m:["Produce a monthly highlight recap","Take creative liberty with event photos for post-event Instagram posts","Keep the photo archive organized"]},
+{t:"content",n:"Managers of Media & Photography",who:[],open:2,p:"Cover the events the Head of Media can't make.",w:["Claim events to cover from the shared schedule","Shoot and deliver edited photos within 48 hours","Capture member and founder content"],m:["Contribute footage to the monthly recap","Upload everything to the shared archive"]},
+{t:"content",n:"Head of Advertising & Communications",who:["Lucy"],open:0,p:"Run the biweekly newsletter and keep campus informed.",w:["Track campus opportunities: competitions, grants, internships","Collect upcoming event info from the board","Promote GEC events"],m:["Review readership and improve the format"],x:"<b>Every other week:</b> publish the newsletter, GEC events first, with dates, links and deadlines, proofread."},
+{t:"content",n:"Manager of Advertising & Communications",who:[],open:1,p:"Split the newsletter with the Head and poster campus for GEC events.",w:["Research campus opportunities for the next issue","Draft and design assigned newsletter sections","Proofread before it sends","Put up posters around campus for upcoming GEC events"],m:["Suggest one format improvement from readership data"]},
+{t:"content",n:"Co-Heads of Marketing",who:[],open:2,p:"Run GEC's Instagram, event promotion and press coverage in The Hoya.",w:["Make promo graphics and flyers for upcoming events","Post and schedule Instagram using real event photos, never AI-generated","Distribute flyers on campus","Pitch The Hoya to cover every big GEC event"],m:["Plan next month's content calendar","Review follower growth and top posts","Run a bigger campaign for flagship events"]},
+{t:"content",n:"LinkedIn Manager",who:[],open:1,p:"Build GEC's professional presence on LinkedIn.",w:["Post 1 to 2 updates: recaps, speakers, member wins","Reshare member and partner news","Reply to comments and messages"],m:["Post one member founder spotlight","Review page analytics and keep page info current"]},
+{t:"ops",n:"Co-Heads of Equipment",who:["Issac","Mattias"],open:0,p:"Make sure every event has working equipment.",w:["Confirm equipment needs with organizers","Transport, set up and test speakers, mics and cables","Bring the griddle for Pancake Club collaborations"],m:["Plan equipment transport for next month's events"]},
+{t:"ops",n:"Head of Finance & Commodities",who:[],open:1,p:"Own GEC's budget and purchasing for events and supplies.",w:["Buy event supplies (food, materials, merch) within budget","Compare prices before larger purchases","Track funding against planned spending"],m:["Present a budget update: spent, remaining, upcoming","Plan purchasing for next month's events"]},
+{t:"ops",n:"Treasurer",who:[],open:1,p:"Keep GEC's books accurate and every dollar accounted for.",w:["Log every expense and payment","Collect receipts and process reimbursements"],m:["Reconcile the account against the budget","Submit funding requests and university reports on time"],x:"<b>Semester:</b> prepare the end-of-semester financial summary."}];
+
+const ini=s=>s.slice(0,2);
+const id=(r,i)=>"r"+i;
+const filled=R.reduce((a,r)=>a+r.who.length,0),open=R.reduce((a,r)=>a+r.open,0);
+document.getElementById("nOpen").textContent=open;
+document.getElementById("nFilled").textContent=filled;
+document.getElementById("nRoles").textContent=R.length;
+const lab={"President, Head of Partnerships & Team Coach":"President","Vice President & Performance Lead":"Vice President"};
+const short=n=>lab[n]||n.replace(/^(Co-Heads of|Co-Directors of|Head of|Heads of|Managers of|Manager of)\s*/,"").replace(" & Photography","").replace(" & Communications","");
+
+document.getElementById("map").innerHTML=teams.map(t=>{
+ const seats=R.map((r,i)=>[r,i]).filter(([r])=>r.t===t.id).flatMap(([r,i])=>[
+  ...r.who.map(w=>`<button class="seat" data-go="${id(r,i)}"><em style="background:${t.c}">${ini(w)}</em>${w} <small>${short(r.n)}</small></button>`),
+  ...Array.from({length:r.open},()=>`<button class="seat open" data-go="${id(r,i)}"><em>+</em>${short(r.n)}</button>`)]).join("");
+ return `<div class="row"><h3><i style="background:${t.c}"></i>${t.name}</h3><div class="seats">${seats}</div></div>`}).join("");
+
+let team="all",onlyOpen=false;
+const fl=document.getElementById("filters");
+fl.innerHTML=`<button class="chip" data-t="all" aria-pressed="true">All teams</button>`+teams.map(t=>`<button class="chip" data-t="${t.id}" aria-pressed="false"><i style="background:${t.c}"></i>${t.name}</button>`).join("")+`<button class="chip tog" id="tog" aria-pressed="false">Open roles only (${open})</button>`;
+
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+function render(){
+ const out=teams.filter(t=>team==="all"||team===t.id).map(t=>{
+  const cards=R.map((r,i)=>[r,i]).filter(([r])=>r.t===t.id&&(!onlyOpen||r.open)).map(([r,i])=>`
+  <article class="card" id="${id(r,i)}" style="--t:${t.c};--t2:color-mix(in srgb,${t.c} 80%,var(--ink))">
+   <div class="head"><h3>${r.n}</h3><p>${r.p}</p>
+    <div class="ppl">${r.who.map(w=>`<span class="p">${w}</span>`).join("")}${r.open?`<span class="p o">${r.open} open</span>`:""}</div></div>
+   <div class="body">
+    <div class="col"><h4>Every week</h4><ul>${li(r.w)}</ul></div>
+    <div class="col"><h4>Every month</h4><ul>${li(r.m)}</ul></div>
+    ${r.x?`<div class="extra">${r.x}</div>`:""}
+   </div></article>`).join("");
+  return cards?`<section class="sec"><h2><i style="background:${t.c}"></i>${t.name}</h2><div class="grid">${cards}</div></section>`:""}).join("");
+ document.getElementById("roles").innerHTML=out||`<p class="empty">No open roles on this team.</p>`;
+}
+fl.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="tog"){onlyOpen=!onlyOpen;b.setAttribute("aria-pressed",onlyOpen)}
+ else{team=b.dataset.t;fl.querySelectorAll("[data-t]").forEach(c=>c.setAttribute("aria-pressed",c===b))}
+ render();
+});
+document.getElementById("map").addEventListener("click",e=>{
+ const b=e.target.closest("[data-go]");if(!b)return;
+ if(team!=="all"||onlyOpen){team="all";onlyOpen=false;fl.querySelectorAll("[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t==="all"));document.getElementById("tog").setAttribute("aria-pressed",false);render()}
+ const c=document.getElementById(b.dataset.go);if(!c)return;
+ c.scrollIntoView({behavior:"smooth",block:"center"});
+ c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),1600);
+});
+render();
+}
+</script>
+</body>
+</html>
