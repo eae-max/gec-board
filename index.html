@@ -52,7 +52,7 @@ if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage
 .person li i{width:7px;height:7px;border-radius:50%;flex:none;transform:translateY(-1px)}
 </style>
 <section class="band roster" aria-labelledby="rt"><div class="wrap">
-<div class="hd"><h2 id="rt">Meet the roster</h2><p id="rcount"></p></div>
+<div class="hd"><h2 id="rt">Celebrating our team!</h2><p id="rcount"></p></div>
 <div class="people" id="people"></div>
 </div></section>
 
@@ -158,7 +158,12 @@ if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage
 .hint{position:static!important}
 .bd{display:flex;flex-direction:column;align-items:center;gap:16px}
 .brow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.brow .tn{width:172px;min-width:0}
+.brow .tn{width:100%;min-width:0}
+.brow{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:1120px}
+.brow.one{grid-template-columns:minmax(0,calc((100% - 60px)/6))!important;justify-content:center}
+.brow .tn .tt{line-height:1.2}
+@media(max-width:1100px){.brow{grid-template-columns:repeat(3,minmax(0,1fr))}.brow.one{grid-template-columns:minmax(0,calc((100% - 24px)/3))!important}}
+@media(max-width:520px){.brow{grid-template-columns:repeat(2,minmax(0,1fr))}.brow.one{grid-template-columns:minmax(0,calc((100% - 12px)/2))!important}}
 .leadp[hidden]{display:none!important}
 .tn.is-open .chev{transform:rotate(-135deg);margin-top:8px}
 .tn.is-open{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.25)}
@@ -320,7 +325,7 @@ const tName=t=>t.id==="lead"?"Partnerships":t.name;
 const openT=new Set();let leadOpen=false;
 const mapEl=document.getElementById("map");
 mapEl.innerHTML=`<div class="hint"><span>Tap a bubble to see who's on it</span><button id="xall" class="xall">Show everyone</button></div>
-<div class="bd"><div class="brow"><button class="tn" data-lead aria-expanded="false" style="--c:${lc}"><span class="tt">Leadership</span><small>2 roles · advisor</small><span class="chev" aria-hidden="true"></span></button></div>
+<div class="bd"><div class="brow one"><button class="tn" data-lead aria-expanded="false" style="--c:${lc}"><span class="tt">Leadership</span><small>2 roles · advisor</small><span class="chev" aria-hidden="true"></span></button></div>
 <div class="leadp" hidden>${on(R[ti],ti,lc)}${on(R[vi],vi,lc)}<div class="on adv" style="--c:#c9a227"><span class="avs"><span class="av2">EN</span></span><span class="pill">Eva Newbold</span><span class="rl">Club Advisor</span></div></div>
 <div class="brow">${teams.map(t=>{const rs=tRoles(t);if(!rs.length)return"";const op=rs.reduce((a,[r])=>a+r.open,0);return `<button class="tn" data-team="${t.id}" aria-expanded="false" style="--c:${t.c}"><span class="tt">${tName(t)}</span><small>${rs.length} role${rs.length>1?"s":""}${op?` · ${op} open`:""}</small><span class="chev" aria-hidden="true"></span></button>`}).join("")}</div>
 <div id="tpanel"></div></div>`;
