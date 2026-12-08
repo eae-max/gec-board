@@ -152,6 +152,23 @@ if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage
 .leadp .adv{position:static;margin:0}
 .leadp .adv::before{display:none}
 .leadp .adv .av2{border-style:dashed}
+.ot li::before,.ot li::after,.ot ul ul::before{display:none!important}
+.ot ul{gap:10px}
+.map{overflow:visible!important;padding:18px 16px 22px!important}
+.hint{position:static!important}
+.bd{display:flex;flex-direction:column;align-items:center;gap:16px}
+.brow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.brow .tn{width:172px;min-width:0}
+.leadp[hidden]{display:none!important}
+.tn.is-open .chev{transform:rotate(-135deg);margin-top:8px}
+.tn.is-open{box-shadow:0 0 0 3px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.25)}
+#tpanel{display:grid;gap:14px;width:100%}
+#tpanel:empty{display:none}
+.tp{padding:16px 18px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.tp h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#fff;margin-bottom:14px}
+.tp h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tg{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px}
+.grp{display:flex;flex-direction:column;align-items:center;gap:12px}
 .tn{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--c);color:#fff;font:600 14px Outfit,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 
 .hint{position:sticky;left:0;display:flex!important;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px!important;font-size:14px!important;color:#c3cfe4!important}
@@ -297,16 +314,26 @@ const on=(r,i,c,big)=>{const av=[...r.who.map(w=>`<span class="av2">${ini(w)}</s
  const nm=r.who.length?r.who.join(", ")+(r.open?` +${r.open} open`:""):(r.open>1?r.open+" open seats":"Open seat");
  return `<button class="on${big?" big":""}" data-go="${id(r,i)}" style="--c:${c}"><span class="avs">${av}</span><span class="pill${r.who.length?"":" op"}">${nm}</span><span class="rl">${r.n}</span></button>`};
 const kidsOf=(rs,r)=>rs.filter(([k])=>sub[k.n]===r.n);
-const teamLi=t=>{const rs=R.map((r,i)=>[r,i]).filter(([r,i])=>r.t===t.id&&i!==ti&&i!==vi);if(!rs.length)return"";
- const op=rs.reduce((a,[r])=>a+r.open,0);
- return `<li class="closed"><button class="tn" data-team="${t.id}" aria-expanded="false" style="--c:${t.c}"><span class="tt">${t.id==="lead"?"Partnerships":t.name}</span><small>${rs.length} role${rs.length>1?"s":""}${op?` · ${op} open`:""}</small><span class="chev" aria-hidden="true"></span></button><ul>${rs.filter(([r])=>!sub[r.n]).map(([r,i])=>{const k=kidsOf(rs,r);return `<li>${on(r,i,t.c)}${k.length?`<ul>${k.map(([kr,kj])=>`<li>${on(kr,kj,t.c)}</li>`).join("")}</ul>`:""}</li>`}).join("")}</ul></li>`};
 const lc=teams[0].c;
-document.getElementById("map").innerHTML=`<div class="hint"><span>Tap a team to see its roles</span><button id="xall" class="xall">Show all roles</button></div><div class="ot"><ul><li class="lclosed"><button class="tn" data-lead aria-expanded="false" style="--c:${lc}"><span class="tt">Leadership</span><small>Ellie, Caroline · Advisor Eva</small><span class="chev" aria-hidden="true"></span></button><div class="leadp">${on(R[ti],ti,lc)}${on(R[vi],vi,lc)}<div class="on adv" style="--c:#c9a227"><span class="avs"><span class="av2">EN</span></span><span class="pill">Eva Newbold</span><span class="rl">Club Advisor</span></div></div><ul>${teams.map(teamLi).join("")}</ul></li></ul></div>`;
-{const m=document.getElementById("map");const cen=()=>{m.scrollLeft=(m.scrollWidth-m.clientWidth)/2};requestAnimationFrame(cen);document.fonts&&document.fonts.ready.then(cen);
-const xa=document.getElementById("xall");
-const sync=()=>{const all=[...m.querySelectorAll("li[class~=closed],li.opened")];const n=m.querySelectorAll("li.closed").length;xa.textContent=n?"Show all roles":"Hide roles"};
-m.addEventListener("click",e=>{const lb=e.target.closest("[data-lead]");if(lb){const c=lb.parentElement.classList.toggle("lclosed");lb.setAttribute("aria-expanded",!c);return}const b=e.target.closest("[data-team]");if(b){const li=b.parentElement;const o=li.classList.toggle("closed");li.classList.toggle("opened",!o);b.setAttribute("aria-expanded",!o);sync();if(!o)requestAnimationFrame(()=>{const r=li.getBoundingClientRect(),mr=m.getBoundingClientRect();m.scrollBy({left:(r.left+r.width/2)-(mr.left+mr.width/2),behavior:"smooth"})});return}
- if(e.target.closest("#xall")){const open=m.querySelectorAll("li.closed").length>0;m.querySelectorAll("[data-team]").forEach(t=>{const li=t.parentElement;li.classList.toggle("closed",!open);li.classList.toggle("opened",open);t.setAttribute("aria-expanded",open)});const L=m.querySelector("[data-lead]");L.parentElement.classList.toggle("lclosed",!open);L.setAttribute("aria-expanded",open);sync();requestAnimationFrame(cen)}});}
+const tRoles=t=>R.map((r,i)=>[r,i]).filter(([r,i])=>r.t===t.id&&i!==ti&&i!==vi);
+const tName=t=>t.id==="lead"?"Partnerships":t.name;
+const openT=new Set();let leadOpen=false;
+const mapEl=document.getElementById("map");
+mapEl.innerHTML=`<div class="hint"><span>Tap a bubble to see who's on it</span><button id="xall" class="xall">Show everyone</button></div>
+<div class="bd"><div class="brow"><button class="tn" data-lead aria-expanded="false" style="--c:${lc}"><span class="tt">Leadership</span><small>2 roles · advisor</small><span class="chev" aria-hidden="true"></span></button></div>
+<div class="leadp" hidden>${on(R[ti],ti,lc)}${on(R[vi],vi,lc)}<div class="on adv" style="--c:#c9a227"><span class="avs"><span class="av2">EN</span></span><span class="pill">Eva Newbold</span><span class="rl">Club Advisor</span></div></div>
+<div class="brow">${teams.map(t=>{const rs=tRoles(t);if(!rs.length)return"";const op=rs.reduce((a,[r])=>a+r.open,0);return `<button class="tn" data-team="${t.id}" aria-expanded="false" style="--c:${t.c}"><span class="tt">${tName(t)}</span><small>${rs.length} role${rs.length>1?"s":""}${op?` · ${op} open`:""}</small><span class="chev" aria-hidden="true"></span></button>`}).join("")}</div>
+<div id="tpanel"></div></div>`;
+const drawPanel=()=>{document.getElementById("tpanel").innerHTML=teams.filter(t=>openT.has(t.id)).map(t=>{const rs=tRoles(t);
+ return `<div class="tp" style="--c:${t.c}"><h3><i></i>${tName(t)}</h3><div class="tg">${rs.filter(([r])=>!sub[r.n]).map(([r,i])=>`<div class="grp">${on(r,i,t.c)}${kidsOf(rs,r).map(([k,j])=>on(k,j,t.c)).join("")}</div>`).join("")}</div></div>`}).join("");
+ mapEl.querySelectorAll("[data-team]").forEach(b=>{const o=openT.has(b.dataset.team);b.classList.toggle("is-open",o);b.setAttribute("aria-expanded",o)});
+ const lb=mapEl.querySelector("[data-lead]");lb.classList.toggle("is-open",leadOpen);lb.setAttribute("aria-expanded",leadOpen);mapEl.querySelector(".leadp").hidden=!leadOpen;
+ const all=leadOpen&&openT.size===tRoles.length;document.getElementById("xall").textContent=(leadOpen&&teams.every(t=>!tRoles(t).length||openT.has(t.id)))?"Hide everyone":"Show everyone"};
+mapEl.addEventListener("click",e=>{
+ if(e.target.closest("[data-lead]")){leadOpen=!leadOpen;drawPanel();return}
+ const b=e.target.closest("[data-team]");if(b){const k=b.dataset.team;openT.has(k)?openT.delete(k):openT.add(k);drawPanel();return}
+ if(e.target.closest("#xall")){const showing=leadOpen&&teams.every(t=>!tRoles(t).length||openT.has(t.id));leadOpen=!showing;openT.clear();if(!showing)teams.forEach(t=>tRoles(t).length&&openT.add(t.id));drawPanel()}});
+drawPanel();
 
 let team="all",onlyOpen=false;
 const fl=document.getElementById("filters");
