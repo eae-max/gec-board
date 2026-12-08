@@ -37,6 +37,26 @@ document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefau
 if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage.setItem("gec-ok","1")}catch(err){}}else{document.getElementById("ge").textContent="That's not the board password."}});}</script>
 
 <style>
+.roster{background:var(--card);border-bottom:1px solid var(--line)}
+.roster .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.roster h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+.roster .hd p{margin:0;color:var(--mute)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.person{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.person:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(20,30,50,.08)}
+.person:focus-visible{outline:3px solid #5b8def;outline-offset:2px}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Outfit,sans-serif;flex:none}
+.person b{display:block;font:600 19px/1.2 Outfit,sans-serif;margin-bottom:6px}
+.person ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.person li{font-size:13.5px;line-height:1.35;color:var(--mute);display:flex;gap:7px;align-items:baseline}
+.person li i{width:7px;height:7px;border-radius:50%;flex:none;transform:translateY(-1px)}
+</style>
+<section class="band roster" aria-labelledby="rt"><div class="wrap">
+<div class="hd"><h2 id="rt">Meet the roster</h2><p id="rcount"></p></div>
+<div class="people" id="people"></div>
+</div></section>
+
+<style>
 .hero{color:#fff;background:radial-gradient(120% 90% at 100% 0%,#1c4f93 0%,rgba(28,79,147,0) 55%),radial-gradient(80% 70% at 0% 100%,#0e3a6e 0%,rgba(14,58,110,0) 60%),linear-gradient(160deg,#0a2a55 0%,#041E42 70%)}
 .map{display:grid;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:6px 20px}
 .top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
@@ -69,9 +89,9 @@ if(h===H){document.documentElement.classList.remove("locked");try{sessionStorage
 <p>Every seat on the board, what each role delivers each week and month, and which spots we're still hiring for.</p>
 </div>
 <div class="tally">
-<div class="o"><b id="nOpen">18</b><span>open seats</span></div>
+<div class="o"><b id="nOpen">19</b><span>open seats</span></div>
 <div><b id="nFilled">13</b><span>filled</span></div>
-<div><b id="nRoles">20</b><span>roles</span></div>
+<div><b id="nRoles">21</b><span>roles</span></div>
 </div>
 </div>
 <div class="map" id="map"></div>
@@ -162,6 +182,7 @@ const R=[
 {t:"content",n:"Manager of Advertising & Communications",who:[],open:1,p:"Split the newsletter with the Head and poster campus for GEC events.",w:["Research campus opportunities for the next issue","Draft and design assigned newsletter sections","Proofread before it sends","Put up posters around campus for upcoming GEC events"],m:["Suggest one format improvement from readership data"]},
 {t:"content",n:"Co-Heads of Marketing",who:[],open:2,p:"Run GEC's Instagram, event promotion and press coverage in The Hoya.",w:["Make promo graphics and flyers for upcoming events","Post and schedule Instagram using real event photos, never AI-generated","Distribute flyers on campus","Pitch The Hoya to cover every big GEC event"],m:["Plan next month's content calendar","Review follower growth and top posts","Run a bigger campaign for flagship events"]},
 {t:"content",n:"LinkedIn Manager",who:[],open:1,p:"Build GEC's professional presence on LinkedIn.",w:["Post 1 to 2 updates: recaps, speakers, member wins","Reshare member and partner news","Reply to comments and messages"],m:["Post one member founder spotlight","Review page analytics and keep page info current"]},
+{t:"content",n:"Head of Hype Videos",who:[],open:1,p:"Make motivating video content for GEC's social channels.",w:["Film and edit hype videos for upcoming events","Post short motivating clips across GEC's social channels","Coordinate footage with Media & Photography"],m:["Plan next month's hype videos with Marketing","Produce one founder or member spotlight video"]},
 {t:"ops",n:"Co-Heads of Equipment",who:["Issac","Mattias"],open:0,p:"Make sure every event has working equipment.",w:["Confirm equipment needs with organizers","Transport, set up and test speakers, mics and cables","Bring the griddle for Pancake Club collaborations"],m:["Plan equipment transport for next month's events"]},
 {t:"ops",n:"Head of Finance & Commodities",who:[],open:1,p:"Own GEC's budget and purchasing for events and supplies.",w:["Buy event supplies (food, materials, merch) within budget","Compare prices before larger purchases","Track funding against planned spending"],m:["Present a budget update: spent, remaining, upcoming","Plan purchasing for next month's events"]},
 {t:"ops",n:"Treasurer",who:[],open:1,p:"Keep GEC's books accurate and every dollar accounted for.",w:["Log every expense and payment","Collect receipts and process reimbursements"],m:["Reconcile the account against the budget","Submit funding requests and university reports on time"],x:"<b>Semester:</b> prepare the end-of-semester financial summary."}];
@@ -174,6 +195,11 @@ document.getElementById("nFilled").textContent=filled;
 document.getElementById("nRoles").textContent=R.length;
 const lab={"President, Head of Partnerships & Team Coach":"President","Vice President & Performance Lead":"Vice President"};
 const short=n=>lab[n]||n.replace(/^(Co-Heads of|Co-Directors of|Head of|Heads of|Managers of|Manager of)\s*/,"").replace(" & Photography","").replace(" & Communications","");
+
+const P={};R.forEach((r,i)=>r.who.forEach(w=>{(P[w]=P[w]||[]).push([r,i])}));
+const tc=k=>teams.find(t=>t.id===k).c;
+document.getElementById("rcount").textContent=Object.keys(P).length+" people on the board, "+open+" seats still open";
+document.getElementById("people").innerHTML=Object.entries(P).map(([w,rs])=>`<button class="person" data-go="${id(rs[0][0],rs[0][1])}"><span class="av" style="background:${tc(rs[0][0].t)}">${ini(w)}</span><span><b>${w}</b><ul>${rs.map(([r])=>`<li><i style="background:${tc(r.t)}"></i>${r.n}</li>`).join("")}</ul></span></button>`).join("");
 
 document.getElementById("map").innerHTML=teams.map(t=>{
  const seats=R.map((r,i)=>[r,i]).filter(([r])=>r.t===t.id).flatMap(([r,i])=>[
@@ -207,6 +233,13 @@ fl.addEventListener("click",e=>{
  render();
 });
 document.getElementById("map").addEventListener("click",e=>{
+ const b=e.target.closest("[data-go]");if(!b)return;
+ if(team!=="all"||onlyOpen){team="all";onlyOpen=false;fl.querySelectorAll("[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t==="all"));document.getElementById("tog").setAttribute("aria-pressed",false);render()}
+ const c=document.getElementById(b.dataset.go);if(!c)return;
+ c.scrollIntoView({behavior:"smooth",block:"center"});
+ c.classList.add("hl");setTimeout(()=>c.classList.remove("hl"),1600);
+});
+document.getElementById("people").addEventListener("click",e=>{
  const b=e.target.closest("[data-go]");if(!b)return;
  if(team!=="all"||onlyOpen){team="all";onlyOpen=false;fl.querySelectorAll("[data-t]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.t==="all"));document.getElementById("tog").setAttribute("aria-pressed",false);render()}
  const c=document.getElementById(b.dataset.go);if(!c)return;
